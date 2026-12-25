@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The SSMS package. It reaches SSMS's own assemblies by reflection, so it builds on any OS without SSMS. -->
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <AssemblyName>SsmsFakeData</AssemblyName>
+    <RootNamespace>SsmsFakeData</RootNamespace>
+    <NoWarn>$(NoWarn);VSTHRD010;VSTHRD001;VSTHRD100;VSTHRD110;MSB3277</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../FakeData.UI/FakeData.UI.csproj" />
+    <!-- Compile-time only: SSMS supplies these. -->
+    <PackageReference Include="Microsoft.VisualStudio.Shell.15.0" Version="17.14.40264" ExcludeAssets="runtime" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.Data.SqlClient" Version="6.1.4" ExcludeAssets="runtime;native;build" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Transactions" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="extension.vsixmanifest;SsmsFakeData.pkgdef" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

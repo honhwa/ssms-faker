@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PackageManifest Version="2.0.0" xmlns="http://schemas.microsoft.com/developer/vsx-schema/2011">
+  <Metadata>
+    <Identity Id="SsmsFakeData.7d0e6f0b-3c52-4d0e-9a4e-52b7a1c98f31" Version="1.0.0" Language="en-US" Publisher="SsmsFakeData" />
+    <DisplayName>SSMS Fake Data Generator</DisplayName>
+    <Description xml:space="preserve">Right-click a table in Object Explorer to fill it, and its related tables, with realistic fake data.</Description>
+    <Tags>SSMS, SQL Server, test data, Bogus, Faker</Tags>
+  </Metadata>
+  <Installation>
+    <InstallationTarget Id="Microsoft.VisualStudio.Ssms" Version="[21.0,23.0)">
+      <ProductArchitecture>amd64</ProductArchitecture>
+    </InstallationTarget>
+    <InstallationTarget Id="Microsoft.VisualStudio.Ssms" Version="[22.0,23.0)">
+      <ProductArchitecture>arm64</ProductArchitecture>
+    </InstallationTarget>
+  </Installation>
+  <Dependencies>
+    <Dependency Id="Microsoft.Framework.NDP" DisplayName="Microsoft .NET Framework" Version="[4.8,)" />
+  </Dependencies>
+  <Prerequisites>
+    <Prerequisite Id="Microsoft.VisualStudio.Component.CoreEditor" Version="[17.0,)" DisplayName="Visual Studio core editor" />
+  </Prerequisites>
+  <Assets>
+    <Asset Type="Microsoft.VisualStudio.VsPackage" Path="SsmsFakeData.pkgdef" />
+  </Assets>
+</PackageManifest>

@@ -1,0 +1,12 @@
+[$RootKey$\Packages\{7d0e6f0b-3c52-4d0e-9a4e-52b7a1c98f31}]
+@="SsmsFakeDataPackage"
+"InprocServer32"="$WinDir$\SYSTEM32\MSCOREE.DLL"
+"Class"="SsmsFakeData.SsmsFakeDataPackage"
+"CodeBase"="$PackageFolder$\SsmsFakeData.dll"
+"AllowsBackgroundLoad"=dword:00000001
+[$RootKey$\AutoLoadPackages\{adfc4e64-0397-11d1-9f4e-00a0c911004f}]
+"{7d0e6f0b-3c52-4d0e-9a4e-52b7a1c98f31}"=dword:00000002
+[$RootKey$\AutoLoadPackages\{e80ef1cb-6d64-4609-8faa-feacfd3bc89f}]
+"{7d0e6f0b-3c52-4d0e-9a4e-52b7a1c98f31}"=dword:00000002
+[$RootKey$\BindingPaths\{7d0e6f0b-3c52-4d0e-9a4e-52b7a1c98f31}]
+"$PackageFolder$"=""
