@@ -6,8 +6,8 @@ the C# port of Faker.
 
 ## Install
 
-1. Close SSMS.
-2. On the Windows machine that runs SSMS, double-click `SsmsFakeData-1.0.0.vsix` and confirm.
+1. Download the `.vsix` from the [latest release](https://github.com/rer145/ssms-faker/releases/latest) and close SSMS.
+2. On the Windows machine that runs SSMS, double-click the `.vsix` and confirm.
 3. Start SSMS, expand a database's **Tables**, and right-click a table.
 
 To uninstall, use SSMS's extension manager, or run this with SSMS closed:
@@ -61,8 +61,15 @@ The tests use `localhost` with the `sa` password `Test_1234!`. Set `FAKEDATA_TES
 docker run -d -e ACCEPT_EULA=Y -e MSSQL_SA_PASSWORD='Test_1234!' -p 1433:1433 mcr.microsoft.com/mssql/server:2022-latest
 ```
 
-For a release, raise `Version` in both `Directory.Build.props` and `src/SsmsFakeData/extension.vsixmanifest`.
-SSMS won't install a version it already has.
+GitHub Actions runs both on every pull request and every push to `master`. The `.vsix` is attached to the run as `vsix`.
+
+## Release
+
+On GitHub, open **Actions > Release > Run workflow** and enter a version such as `1.2.3`. It must be higher than the
+last release, because SSMS won't install a version it already has. The workflow builds and tests, commits the version to
+`master`, and publishes a release tagged `v1.2.3` with the `.vsix` attached.
+
+## Source folders
 
 | Folder | Contents |
 | --- | --- |
