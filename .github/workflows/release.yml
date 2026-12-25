@@ -1,0 +1,76 @@
+name: Release
+
+run-name: Release ${{ inputs.version }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version to release, such as 1.2.3
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+concurrency: release
+
+jobs:
+  check:
+    name: Check version
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Check branch and version
+        env:
+          VERSION: ${{ inputs.version }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          if [ "$GITHUB_REF" != "refs/heads/$DEFAULT_BRANCH" ]; then
+            echo "::error::Run this from $DEFAULT_BRANCH."; exit 1
+          fi
+          .github/set-version.sh "$VERSION"
+          # SSMS only updates to a higher version.
+          latest=$(git tag --list 'v[0-9]*' | sed 's/^v//' | sort -V | tail -n 1)
+          if [ -n "$latest" ] && [ "$(printf '%s\n' "$latest" "$VERSION" | sort -V | tail -n 1)" = "$latest" ]; then
+            echo "::error::$VERSION must be higher than the last release, $latest."; exit 1
+          fi
+
+  build:
+    needs: check
+    uses: ./.github/workflows/build.yml
+    with:
+      version: ${{ inputs.version }}
+
+  publish:
+    name: Tag and publish
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      VERSION: ${{ inputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: vsix
+          path: dist
+      - name: Commit version
+        run: |
+          .github/set-version.sh "$VERSION"
+          if ! git diff --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -am "Release $VERSION"
+            git push origin "HEAD:$GITHUB_REF"
+          fi
+      # Creates the tag too, so a run that fails before this can be started again with the same version.
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "v$VERSION" "dist/SsmsFakeData-$VERSION.vsix" \
+            --target "$(git rev-parse HEAD)" --title "$VERSION" --generate-notes
